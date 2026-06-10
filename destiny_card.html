@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔮 교육자 운명 감정서 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0d0b1e 0%, #1a0e3d 40%, #0d1b3e 100%);
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .container { width: 100%; max-width: 480px; text-align: center; }
+
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    color: #ffd700; letter-spacing: 3px;
+    border: 1px solid rgba(255,215,0,0.4);
+    border-radius: 20px; padding: 4px 14px; margin-bottom: 14px;
+    background: rgba(255,215,0,0.08);
+  }
+
+  .main-title {
+    font-size: 26px; font-weight: 700; color: #fff;
+    line-height: 1.4; margin-bottom: 8px;
+    text-shadow: 0 0 30px rgba(160,120,255,0.5);
+  }
+
+  .sub-title {
+    font-size: 14px; color: rgba(255,255,255,0.55);
+    margin-bottom: 2rem; line-height: 1.6;
+  }
+
+  /* 카드 영역 */
+  .card-pick-area {
+    display: flex; justify-content: center; gap: 18px;
+    margin-bottom: 2rem; flex-wrap: wrap;
+  }
+
+  .tarot-card {
+    width: 130px; height: 190px; border-radius: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+    background: linear-gradient(145deg, #1a0533 0%, #3b1278 40%, #6a3093 70%, #2b6cb0 100%);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .tarot-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg,
+      rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px,
+      transparent 1px, transparent 10px);
+  }
+  .tarot-card:hover {
+    transform: translateY(-10px) scale(1.04);
+    box-shadow: 0 16px 40px rgba(100,60,200,0.5);
+  }
+  .tarot-card .back-icon { font-size: 40px; position: relative; z-index: 1; }
+  .tarot-card .back-label {
+    font-size: 13px; color: rgba(255,255,255,0.8);
+    font-weight: 500; position: relative; z-index: 1; letter-spacing: 0.5px;
+  }
+  .tarot-card.selected {
+    background: linear-gradient(145deg, #f7971e 0%, #ffd200 50%, #f7971e 100%);
+    border: 2px solid #fff;
+    transform: translateY(-14px) scale(1.07);
+    box-shadow: 0 20px 50px rgba(255,200,0,0.4);
+  }
+  .tarot-card.disabled {
+    opacity: 0.25; cursor: not-allowed; pointer-events: none;
+    transform: none !important; box-shadow: none !important;
+  }
+
+  /* 긁기 영역 */
+  .scratch-area { display: none; flex-direction: column; align-items: center; margin: 0.5rem 0; }
+  .scratch-area.visible { display: flex; }
+
+  .scratch-label {
+    font-size: 14px; color: rgba(255,255,255,0.6);
+    margin-bottom: 12px; line-height: 1.5;
+  }
+
+  .scratch-wrapper {
+    position: relative; width: 320px; height: 200px;
+    border-radius: 18px; overflow: hidden;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  }
+  .scratch-wrapper.rare-bg {
+    background: linear-gradient(135deg, #3d1a00 0%, #7a4400 35%, #c8960c 60%, #7a4400 80%, #3d1a00 100%);
+  }
+
+  .result-inner {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 20px; gap: 8px; pointer-events: none;
+  }
+  .result-inner::before {
+    content: '✦ ✧ ✦ ✧ ✦'; position: absolute; top: 12px;
+    font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 6px;
+  }
+  .result-inner::after {
+    content: '✦ ✧ ✦ ✧ ✦'; position: absolute; bottom: 12px;
+    font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 6px;
+  }
+
+  .rare-badge {
+    display: none; font-size: 10px; font-weight: 700;
+    color: #ffd700; letter-spacing: 4px;
+    background: rgba(0,0,0,0.35); padding: 3px 12px;
+    border-radius: 20px; border: 1px solid rgba(255,215,0,0.5);
+    animation: glow 1.4s ease-in-out infinite alternate;
+  }
+  .rare-badge.show { display: block; }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 6px rgba(255,215,0,0.4); opacity: 0.8; }
+    to   { text-shadow: 0 0 18px rgba(255,215,0,1);  opacity: 1; }
+  }
+
+  .result-emoji-big { font-size: 44px; line-height: 1; }
+
+  .result-text {
+    font-size: 13px; font-weight: 600; color: #fff;
+    text-align: center; line-height: 1.65;
+    background: rgba(255,255,255,0.1);
+    padding: 8px 16px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .result-text.rare-text {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,215,0,0.5);
+    font-size: 12px;
+  }
+  .result-sub { font-size: 10px; color: rgba(255,220,100,0.8); letter-spacing: 2.5px; }
+
+  canvas#scratch {
+    position: absolute; inset: 0; border-radius: 18px;
+    cursor: crosshair; touch-action: none; z-index: 10;
+  }
+
+  /* 진행바 */
+  .progress-bar-wrap { width: 320px; margin: 10px auto 0; }
+  .progress-bar-bg {
+    height: 4px; background: rgba(255,255,255,0.1);
+    border-radius: 2px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #7F77DD, #D4537E);
+    border-radius: 2px; width: 0%; transition: width 0.1s;
+  }
+  .progress-label {
+    font-size: 11px; color: rgba(255,255,255,0.4);
+    margin-top: 5px; text-align: right;
+  }
+
+  /* 결과 메시지 */
+  .reveal-msg {
+    font-size: 15px; font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    margin: 1.4rem 0 0.5rem; display: none; line-height: 1.8;
+  }
+  .reveal-msg.show { display: block; }
+  .reveal-msg.rare-msg { color: #ffd700; }
+  .reveal-stamp {
+    font-size: 13px; color: rgba(200,170,255,0.9);
+    font-weight: 500; display: block; margin-top: 6px; line-height: 1.6;
+  }
+  .rare-msg .reveal-stamp { color: #ffd700; }
+
+  /* 버튼 */
+  .btn-row {
+    display: flex; gap: 12px; justify-content: center;
+    margin-top: 1.2rem; flex-wrap: wrap;
+  }
+  .btn {
+    padding: 10px 24px; font-size: 14px; font-weight: 600;
+    border-radius: 12px; cursor: pointer; transition: opacity 0.2s, transform 0.1s;
+    display: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.show { display: inline-block; }
+
+  .retry-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+  }
+  .retry-btn:hover { background: rgba(255,255,255,0.18); }
+
+  .save-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none; color: #fff;
+    box-shadow: 0 4px 15px rgba(100,80,200,0.4);
+  }
+  .save-btn:hover { opacity: 0.88; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="badge">✦ 2026 한정판 ✦</div>
+  <h1 class="main-title">🔮 별자리보다 정확한<br>교육자 운명 감정서</h1>
+  <p class="sub-title">3초 안에 고르세요!<br>(오래 보면 운명이 바뀜 🚨)</p>
+
+  <div class="card-pick-area" id="cardArea">
+    <div class="tarot-card" onclick="pickCard(this,0)">
+      <span class="back-icon">✨</span>
+      <span class="back-label">카드 1</span>
+    </div>
+    <div class="tarot-card" onclick="pickCard(this,1)">
+      <span class="back-icon">🌙</span>
+      <span class="back-label">카드 2</span>
+    </div>
+    <div class="tarot-card" onclick="pickCard(this,2)">
+      <span class="back-icon">⭐</span>
+      <span class="back-label">카드 3</span>
+    </div>
+  </div>
+
+  <div class="scratch-area" id="scratchArea">
+    <p class="scratch-label">긁기 전엔 아무도 모릅니다...<br>본인 포함 🪙</p>
+    <div class="scratch-wrapper" id="scratchWrapper">
+      <div class="result-inner">
+        <div class="rare-badge" id="rareBadge">✦ LEGENDARY ✦</div>
+        <div class="result-emoji-big" id="resEmoji"></div>
+        <div class="result-text" id="resText"></div>
+        <div class="result-sub" id="resSub">✦ 2026 교육자 운명 감정서 ✦</div>
+      </div>
+      <canvas id="scratch" width="320" height="200"></canvas>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">0% 긁음</div>
+    </div>
+  </div>
+
+  <div class="reveal-msg" id="revealMsg"></div>
+
+  <div class="btn-row">
+    <button class="btn retry-btn" id="retryBtn" onclick="resetAll()">🔄 다시 뽑기</button>
+    <button class="btn save-btn" id="saveBtn" onclick="saveCard()">📷 이미지 저장</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const normalCards = [
+  {e:"👑", t:"학부모 대기 줄만 3년!\n전설의 1타 유치원 원장님"},
+  {e:"🏛️", t:"유아교육의 판도를 바꾼다!\n대한민국 교육부 장관"},
+  {e:"🌟", t:"오은영 박사를 뛰어넘는\n국민 육아 멘토"},
+  {e:"💻", t:"전 세계가 주목하는\n실리콘밸리 에듀테크 수석 디자이너"},
+  {e:"🏆", t:"교재교구 발명대회 대상 휩쓰는\n유아교육계의 에디슨"},
+  {e:"🦄", t:"뽀통령을 뛰어넘은\n아이들의 영원한 대스타"},
+  {e:"🎓", t:"수미 교수님 후계자!\n유아교육과 전설의 스타 교수"},
+  {e:"✨", t:"어떤 자리든 빛이 나는\n아이들의 평생 은인인 참교사"},
+  {e:"🌍", t:"유네스코가 먼저 찾아오는\n유아교육 세계 대사"},
+  {e:"📺", t:"출연 섭외 폭주!\n육아 채널 구독자 500만 유튜버"},
+  {e:"🎮", t:"전국 어린이집 앱 점령한\n에듀테크 스타트업 CEO"},
+  {e:"🏅", t:"대통령 표창 3회 수상한\n교육계의 살아있는 전설"},
+  {e:"🧸", t:"곰돌이 푸도 인정한\n힐링 그림책 베스트셀러 작가"},
+  {e:"🗺️", t:"한국 유아교육을 해외에 수출한\nK-에듀 선구자"},
+  {e:"🎭", t:"학예회마다 눈물 쏟게 만드는\n유아 퍼포먼스 디렉터"},
+  {e:"🔬", t:"유아 뇌과학 연구로 노벨상 후보에\n오른 교육학자"},
+  {e:"🏙️", t:"교육감 당선에 학부모들이 먼저\n달려나온 미래의 교육감"},
+  {e:"💌", t:"전국 선생님들의 워너비!\nSNS 팔로워 100만 에듀인플루언서"},
+  {e:"🌈", t:"입학 전쟁에서 유일하게 평화를 만든\n혁신 유치원 창업자"},
+  {e:"🔮", t:"아직 세상에 없는 직업을 만들어낼\n교육계의 미래 그 자체"}
+];
+
+const rareCard = {
+  e:"👑",
+  t:"새싹나라유치원에서 시작해서\n대한민국 유아교육을 통째로 바꾼 전설\n후배들이 교과서에서 만나게 될 그 이름",
+  rare: true
+};
+
+function pickRandom() {
+  return Math.random() < 0.05
+    ? rareCard
+    : normalCards[Math.floor(Math.random() * normalCards.length)];
+}
+
+const BRUSH = 12, REVEAL_THRESHOLD = 50;
+let picked=null, scratchPct=0, revealed=false, isDrawing=false, ctx=null;
+
+function drawCover() {
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0,0,320,200);
+  ctx.fillStyle = '#7a8a95';
+  ctx.fillRect(0,0,320,200);
+  for(let i=0;i<320;i+=14){
+    ctx.fillStyle=(Math.floor(i/14)%2===0)?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.06)';
+    ctx.fillRect(i,0,14,200);
+  }
+  ctx.fillStyle='rgba(255,255,255,0.82)';
+  ctx.font='bold 14px Apple SD Gothic Neo, Malgun Gothic, sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('🪙  슥슥 긁어서 운명 확인!  🪙', 160, 108);
+}
+
+function pickCard(el, idx) {
+  if(picked!==null) return;
+  picked = pickRandom();
+  document.querySelectorAll('.tarot-card').forEach((c,i)=>{ if(i!==idx) c.classList.add('disabled'); });
+  el.classList.add('selected');
+  setTimeout(()=>{
+    document.getElementById('cardArea').style.opacity='0.35';
+    document.getElementById('cardArea').style.pointerEvents='none';
+    showScratch();
+  }, 500);
+}
+
+function showScratch() {
+  document.getElementById('resEmoji').textContent = picked.e;
+  document.getElementById('resText').innerHTML = picked.t.replace(/\n/g,'<br>');
+  if(picked.rare){
+    document.getElementById('scratchWrapper').classList.add('rare-bg');
+    document.getElementById('resText').classList.add('rare-text');
+    document.getElementById('resSub').textContent='✦ LEGENDARY 2026 ✦';
+  }
+  document.getElementById('scratchArea').classList.add('visible');
+  const canvas = document.getElementById('scratch');
+  ctx = canvas.getContext('2d');
+  canvas.style.display='block';
+  drawCover();
+  canvas.onmousedown=e=>{isDrawing=true;scratchAt(e);};
+  canvas.onmousemove=e=>{if(isDrawing)scratchAt(e);};
+  canvas.onmouseup=()=>isDrawing=false;
+  canvas.onmouseleave=()=>isDrawing=false;
+  canvas.ontouchstart=e=>{e.preventDefault();isDrawing=true;scratchAt(e.touches[0]);};
+  canvas.ontouchmove=e=>{e.preventDefault();if(isDrawing)scratchAt(e.touches[0]);};
+  canvas.ontouchend=()=>isDrawing=false;
+}
+
+function scratchAt(e) {
+  const r=document.getElementById('scratch').getBoundingClientRect();
+  const x=(e.clientX-r.left)*(320/r.width);
+  const y=(e.clientY-r.top)*(200/r.height);
+  ctx.globalCompositeOperation='destination-out';
+  ctx.beginPath();
+  ctx.arc(x,y,BRUSH,0,Math.PI*2);
+  ctx.fill();
+  calcProgress();
+}
+
+function calcProgress() {
+  const data=ctx.getImageData(0,0,320,200).data;
+  let t=0;
+  for(let i=3;i<data.length;i+=4){if(data[i]===0)t++;}
+  scratchPct=Math.round(t/(320*200)*100);
+  document.getElementById('progressFill').style.width=scratchPct+'%';
+  document.getElementById('progressLabel').textContent=scratchPct+'% 긁음';
+  if(scratchPct>=REVEAL_THRESHOLD&&!revealed) fullyReveal();
+}
+
+function fullyReveal() {
+  revealed=true;
+  ctx.globalCompositeOperation='destination-out';
+  ctx.fillRect(0,0,320,200);
+  document.getElementById('scratch').style.display='none';
+  document.getElementById('progressFill').style.width='100%';
+  document.getElementById('progressLabel').textContent='🎉 감정 완료!';
+  const msg=document.getElementById('revealMsg');
+  if(picked.rare){
+    document.getElementById('rareBadge').classList.add('show');
+    msg.className='reveal-msg show rare-msg';
+    msg.innerHTML='🏆 LEGENDARY 카드 등장!! 🏆<br><span class="reveal-stamp">'+picked.t.replace(/\n/g,'<br>')+'</span>';
+  } else {
+    msg.className='reveal-msg show';
+    msg.innerHTML='🎊 당신의 2026 운명이 감정되었습니다<br><span class="reveal-stamp">'+picked.t.replace(/\n/g,'<br>')+'</span>';
+  }
+  document.getElementById('retryBtn').classList.add('show');
+  document.getElementById('saveBtn').classList.add('show');
+}
+
+function resetAll() {
+  picked=null; scratchPct=0; revealed=false; isDrawing=false;
+  const canvas=document.getElementById('scratch');
+  canvas.style.display='block';
+  if(ctx){ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,320,200);}
+  canvas.onmousedown=canvas.onmousemove=canvas.onmouseup=canvas.onmouseleave=null;
+  canvas.ontouchstart=canvas.ontouchmove=canvas.ontouchend=null;
+  canvas.style.pointerEvents='auto';
+  document.getElementById('scratchWrapper').classList.remove('rare-bg');
+  document.getElementById('resText').classList.remove('rare-text');
+  document.getElementById('rareBadge').classList.remove('show');
+  document.getElementById('resSub').textContent='✦ 2026 교육자 운명 감정서 ✦';
+  document.getElementById('cardArea').style.opacity='1';
+  document.getElementById('cardArea').style.pointerEvents='auto';
+  document.querySelectorAll('.tarot-card').forEach(c=>c.classList.remove('disabled','selected'));
+  document.getElementById('scratchArea').classList.remove('visible');
+  const msg=document.getElementById('revealMsg');
+  msg.className='reveal-msg'; msg.innerHTML='';
+  document.getElementById('retryBtn').classList.remove('show');
+  document.getElementById('saveBtn').classList.remove('show');
+  document.getElementById('progressFill').style.width='0%';
+  document.getElementById('progressLabel').textContent='0% 긁음';
+}
+
+function saveCard() {
+  const w=document.getElementById('scratchWrapper');
+  html2canvas(w,{scale:2,useCORS:true,backgroundColor:null}).then(canvas=>{
+    const a=document.createElement('a');
+    a.download='나의_2026교육자_운명감정서.png';
+    a.href=canvas.toDataURL('image/png');
+    a.click();
+  });
+}
+</script>
+</body>
+</html>
